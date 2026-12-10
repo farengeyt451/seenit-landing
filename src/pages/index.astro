@@ -3,12 +3,14 @@ import Layout from '../layouts/Layout.astro';
 import GitHubIcon from '../components/icons/GitHubIcon.astro';
 import LinkedInIcon from '../components/icons/LinkedInIcon.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
+import heroPopupDark from '../assets/hero-popup-dark.png';
+import heroPopupLight from '../assets/hero-popup-light.png';
 
 const currentYear = new Date().getFullYear();
 
 const CHROME_URL =
   'https://chromewebstore.google.com/detail/seenit-episode-tracker/amopmnmnaimidbcfnjbnlfagmlmdhlch';
-const FIREFOX_URL = 'https://addons.mozilla.org/ru/firefox/addon/seenit-episode-tracker/';
+const FIREFOX_URL = 'https://addons.mozilla.org/firefox/addon/seenit-episode-tracker/';
 const GITHUB_URL = 'https://github.com/farengeyt451/seenit-episode-tracker';
 const LINKEDIN_URL = 'https://www.linkedin.com/in/alexander-kislov/';
 
@@ -65,27 +67,56 @@ const steps = [
 
 const faqs = [
   {
-    question: 'What is Seenit!?',
+    question: 'Which browsers are supported?',
+    answer: 'Google Chrome and Mozilla Firefox. Google Drive sync is currently available on Chrome.',
+  },
+  {
+    question: 'Is Seenit! really free?',
+    answer: 'Yes. No account, no ads, no tracking and no paid tier.',
+  },
+  {
+    question: 'What does the Chrome Web Store “Featured” badge mean?',
     answer:
-      'Seenit! is a free browser extension and TV companion that tracks which episodes of a series you have watched, so you always know what to watch next.',
+      'Google awards it to extensions that follow technical best practices, respect user privacy and deliver a great user experience.',
   },
   {
-    question: 'Is Seenit! free?',
-    answer: 'Yes. Seenit! is completely free, with no account required, no ads and no tracking.',
-  },
-  {
-    question: 'Which browsers does Seenit! support?',
-    answer: 'Seenit! is available as an extension for Google Chrome and as an add-on for Mozilla Firefox.',
-  },
-  {
-    question: 'What does the Chrome Web Store Featured badge mean?',
+    question: 'Where does show information come from?',
     answer:
-      'The Featured badge is awarded by Google to extensions that follow technical best practices, respect user privacy, and deliver a great user experience. Seenit! earned it - so you can install with confidence.',
+      'Show details, episodes and images are provided by TVmaze and licensed under CC BY-SA 4.0. Your watch history never leaves your browser unless you turn on sync.',
   },
   {
-    question: 'Does Seenit! sync across devices?',
+    question: 'Can I move my library to another computer?',
     answer:
-      'Optionally. On Chrome you can connect your own Google Drive to back up and sync your watch history across devices. Sync is off by default and Seenit! works fully offline.',
+      'Yes. Export your library to a file and import it anywhere, or connect Google Drive on Chrome to keep every device in step automatically.',
+  },
+];
+
+const TVMAZE_URL = 'https://www.tvmaze.com/';
+
+const footerColumns = [
+  {
+    title: 'Product',
+    links: [
+      { label: 'Features', href: '#features' },
+      { label: 'How it works', href: '#how-it-works' },
+      { label: 'Cloud sync', href: '#sync' },
+      { label: 'FAQ', href: '#faq' },
+    ],
+  },
+  {
+    title: 'Get Seenit!',
+    links: [
+      { label: 'Chrome Web Store', href: CHROME_URL, external: true },
+      { label: 'Firefox Add-ons', href: FIREFOX_URL, external: true },
+    ],
+  },
+  {
+    title: 'Project',
+    links: [
+      { label: 'GitHub', href: GITHUB_URL, external: true },
+      { label: 'LinkedIn', href: LINKEDIN_URL, external: true },
+      { label: 'Privacy policy', href: '/privacy' },
+    ],
   },
 ];
 
@@ -135,20 +166,32 @@ const parallaxIcons = {
 const parallaxItems = [
   // Above the content
   { icon: 'check', pos: 'top: 6%; left: 40%;', depth: 0.35, scroll: 0.05, size: 24, rot: -12, tone: 'green' },
-  { icon: 'square', pos: 'top: 9%; left: 60%;', depth: 0.2, scroll: 0.03, size: 16, rot: 18, tone: 'purple' },
+  { icon: 'square', pos: 'top: 9%; left: 60%;', depth: 0.2, scroll: 0.03, size: 16, rot: 18, tone: 'slate' },
   // Left flank, hugging the content
-  { icon: 'star', pos: 'top: 23%; left: 23%;', depth: 0.3, scroll: 0.05, size: 18, rot: 10, tone: 'pink' },
-  { icon: 'play', pos: 'top: 42%; left: 25%;', depth: 0.28, scroll: 0.05, size: 22, rot: -8, tone: 'blue' },
-  { icon: 'eye', pos: 'top: 60%; left: 22%;', depth: 0.34, scroll: 0.06, size: 22, rot: 8, tone: 'blue' },
+  { icon: 'star', pos: 'top: 23%; left: 23%;', depth: 0.3, scroll: 0.05, size: 18, rot: 10, tone: 'gold' },
+  { icon: 'play', pos: 'top: 42%; left: 25%;', depth: 0.28, scroll: 0.05, size: 22, rot: -8, tone: 'amber' },
+  { icon: 'eye', pos: 'top: 60%; left: 22%;', depth: 0.34, scroll: 0.06, size: 22, rot: 8, tone: 'slate' },
   { icon: 'check', pos: 'top: 76%; left: 28%;', depth: 0.24, scroll: 0.04, size: 20, rot: -14, tone: 'green' },
   // Right flank, hugging the content
-  { icon: 'play', pos: 'top: 21%; left: 77%;', depth: 0.36, scroll: 0.05, size: 22, rot: 12, tone: 'blue' },
-  { icon: 'bookmark', pos: 'top: 39%; left: 75%;', depth: 0.26, scroll: 0.04, size: 20, rot: -12, tone: 'pink' },
-  { icon: 'star', pos: 'top: 57%; left: 79%;', depth: 0.3, scroll: 0.05, size: 18, rot: 9, tone: 'pink' },
+  { icon: 'play', pos: 'top: 21%; left: 77%;', depth: 0.36, scroll: 0.05, size: 22, rot: 12, tone: 'amber' },
+  { icon: 'bookmark', pos: 'top: 39%; left: 75%;', depth: 0.26, scroll: 0.04, size: 20, rot: -12, tone: 'gold' },
+  { icon: 'star', pos: 'top: 57%; left: 79%;', depth: 0.3, scroll: 0.05, size: 18, rot: 9, tone: 'gold' },
   { icon: 'check', pos: 'top: 73%; left: 74%;', depth: 0.4, scroll: 0.06, size: 26, rot: -10, tone: 'green' },
   // Below the content
-  { icon: 'square', pos: 'top: 90%; left: 43%;', depth: 0.22, scroll: 0.03, size: 16, rot: 16, tone: 'purple' },
-  { icon: 'star', pos: 'top: 88%; left: 60%;', depth: 0.24, scroll: 0.05, size: 18, rot: -18, tone: 'pink' },
+  { icon: 'square', pos: 'top: 90%; left: 43%;', depth: 0.22, scroll: 0.03, size: 16, rot: 16, tone: 'slate' },
+  { icon: 'star', pos: 'top: 88%; left: 60%;', depth: 0.24, scroll: 0.05, size: 18, rot: -18, tone: 'gold' },
+];
+
+const sparkles = [
+  { pos: 'top: 12%; left: 8%;', size: 10, delay: 0 },
+  { pos: 'top: 28%; left: 16%;', size: 6, delay: 1.4 },
+  { pos: 'top: 72%; left: 10%;', size: 8, delay: 2.2 },
+  { pos: 'top: 86%; left: 24%;', size: 5, delay: 0.8 },
+  { pos: 'top: 8%; left: 58%;', size: 7, delay: 3.1 },
+  { pos: 'top: 16%; left: 84%;', size: 9, delay: 1.9 },
+  { pos: 'top: 44%; left: 92%;', size: 6, delay: 0.4 },
+  { pos: 'top: 64%; left: 80%;', size: 11, delay: 2.7 },
+  { pos: 'top: 90%; left: 70%;', size: 6, delay: 1.1 },
 ];
 ---
 
@@ -157,7 +200,6 @@ const parallaxItems = [
   <div class="page">
     <header class="header">
       <a href="/" class="logo" aria-label="Seenit! home">
-        <img src="/icon-128.png" alt="Seenit! logo" class="logo__mark" width="32" height="32" />
         <span class="logo__text">Seenit!</span>
       </a>
       <div class="header__actions">
@@ -230,28 +272,62 @@ const parallaxItems = [
       </section>
 
       <div class="preview">
-        <div class="preview__container">
-          <div class="preview__stage">
+        <div class="preview__stage" data-preview-stage>
+          <div class="preview__backdrop" aria-hidden="true">
+            <span class="preview__blob preview__blob--gold"></span>
+            <span class="preview__blob preview__blob--sky"></span>
+            <span class="preview__blob preview__blob--amber"></span>
+            <span class="preview__grid"></span>
+            {
+              sparkles.map((sparkle) => (
+                <span
+                  class="preview__sparkle"
+                  style={`${sparkle.pos} --size: ${sparkle.size}px; --delay: ${sparkle.delay}s;`}
+                />
+              ))
+            }
+          </div>
+
+          <figure class="preview__device preview__device--light">
             <img
-              src="/light.png"
+              src={heroPopupLight.src}
               alt="Seenit! extension in light mode"
-              class="preview__popup preview__popup--light"
-              width="479"
-              height="600"
+              width={heroPopupLight.width}
+              height={heroPopupLight.height}
               loading="eager"
               fetchpriority="high"
               decoding="async"
             />
+          </figure>
+          <figure class="preview__device preview__device--dark">
             <img
-              src="/dark.png"
+              src={heroPopupDark.src}
               alt="Seenit! extension in dark mode"
-              class="preview__popup preview__popup--dark"
-              width="479"
-              height="600"
+              width={heroPopupDark.width}
+              height={heroPopupDark.height}
               loading="eager"
               fetchpriority="high"
               decoding="async"
             />
+          </figure>
+
+          <div class="preview__chip preview__chip--watched" aria-hidden="true">
+            <span class="preview__chip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
+            </span>
+            Ep 7 watched
+          </div>
+          <div class="preview__chip preview__chip--favorite" aria-hidden="true">
+            <span class="preview__chip-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.6-5.2 4.6 1.6 6.8L12 17.8 5.8 20.9l1.6-6.8L2.2 8.9l6.9-.6z" /></svg>
+            </span>
+            Added to favorites
+          </div>
+          <div class="preview__chip preview__chip--sync" aria-hidden="true">
+            <span class="preview__chip-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2M21 4v5h-5M3 20v-5h5" /></svg>
+            </span>
+            Synced just now
           </div>
         </div>
       </div>
@@ -270,7 +346,7 @@ const parallaxItems = [
         </div>
       </section>
 
-      <section class="steps">
+      <section class="steps" id="how-it-works">
         <h2 class="steps__title">Up and running in seconds</h2>
         <div class="steps__grid">
           {
@@ -352,12 +428,16 @@ const parallaxItems = [
       </section>
 
       <section class="faq" id="faq">
+        <p class="faq__eyebrow">FAQ</p>
         <h2 class="faq__title">Frequently asked questions</h2>
         <div class="faq__grid">
           {
-            faqs.map((faq) => (
-              <details class="faq__item">
-                <summary class="faq__question">{faq.question}</summary>
+            faqs.map((faq, index) => (
+              <details class="faq__item" open={index === 0}>
+                <summary class="faq__question">
+                  {faq.question}
+                  <span class="faq__toggle" aria-hidden="true" />
+                </summary>
                 <p class="faq__answer">{faq.answer}</p>
               </details>
             ))
@@ -368,19 +448,43 @@ const parallaxItems = [
     </main>
 
     <footer class="footer">
-      <div class="footer__links">
-        <a href="/privacy" class="footer__link">Privacy Policy</a>
-        <span class="footer__sep">·</span>
-        <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" class="footer__link">GitHub</a>
-        <span class="footer__sep">·</span>
-        <a
-          href="https://www.linkedin.com/in/alexander-kislov/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="footer__link">LinkedIn</a
-        >
+      <div class="footer__inner">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a href="/" class="footer__logo" aria-label="Seenit! home">Seenit!</a>
+            <p class="footer__tagline">A private episode tracker<br />for Chrome and Firefox.</p>
+          </div>
+          <nav class="footer__nav" aria-label="Footer">
+            {
+              footerColumns.map((column) => (
+                <div class="footer__col">
+                  <p class="footer__col-title">{column.title}</p>
+                  <ul class="footer__list">
+                    {column.links.map((link) => (
+                      <li>
+                        <a
+                          href={link.href}
+                          class="footer__link"
+                          {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </nav>
+        </div>
+        <div class="footer__bottom">
+          <p class="footer__copyright">© {currentYear} Seenit! · Made by Alexander Kislov</p>
+          <p class="footer__credit">
+            TV data provided by
+            <a href={TVMAZE_URL} target="_blank" rel="noopener noreferrer" class="footer__credit-link">TVmaze</a>
+          </p>
+        </div>
       </div>
-      <p class="footer__copyright">© Seenit! - {currentYear}</p>
     </footer>
   </div>
 
@@ -454,10 +558,405 @@ const parallaxItems = [
 
       render();
     }
+
+    const stage = document.querySelector<HTMLElement>('[data-preview-stage]');
+
+    if (stage && !prefersReduced) {
+      stage.addEventListener(
+        'pointermove',
+        (e) => {
+          const rect = stage.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          stage.style.setProperty('--mx', (-x).toFixed(3));
+          stage.style.setProperty('--my', (-y).toFixed(3));
+        },
+        { passive: true }
+      );
+
+      stage.addEventListener('pointerleave', () => {
+        stage.style.setProperty('--mx', '0');
+        stage.style.setProperty('--my', '0');
+      });
+    }
   </script>
 </Layout>
 
 <style>
+  /* Product preview stage */
+  .preview {
+    padding: 2rem 2rem 4rem;
+  }
+
+  .preview__stage {
+    --mx: 0;
+    --my: 0;
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    aspect-ratio: 1200 / 640;
+    border-radius: 28px;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(135deg, #22304a 0%, #16213a 45%, #101828 100%);
+    border: 1px solid rgba(232, 199, 122, 0.22);
+    box-shadow:
+      0 40px 100px -40px rgba(201, 150, 63, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  :global(body.light-theme) .preview__stage {
+    background: linear-gradient(135deg, #fff8e6 0%, #fdf2dc 35%, #eef2f7 70%, #e2e8f0 100%);
+    border-color: rgba(201, 150, 63, 0.3);
+    box-shadow:
+      0 40px 100px -40px rgba(201, 150, 63, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .preview__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .preview__blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    will-change: transform;
+  }
+
+  .preview__blob--gold {
+    width: 46%;
+    aspect-ratio: 1;
+    top: -12%;
+    left: 6%;
+    background: radial-gradient(circle, rgba(232, 199, 122, 0.75), rgba(201, 150, 63, 0) 70%);
+    animation: blobDriftA 14s ease-in-out infinite alternate;
+  }
+
+  .preview__blob--sky {
+    width: 40%;
+    aspect-ratio: 1;
+    bottom: -18%;
+    right: 4%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.45), rgba(37, 99, 235, 0) 70%);
+    animation: blobDriftB 17s ease-in-out infinite alternate;
+  }
+
+  .preview__blob--amber {
+    width: 30%;
+    aspect-ratio: 1;
+    top: 30%;
+    left: 40%;
+    background: radial-gradient(circle, rgba(255, 181, 71, 0.4), rgba(255, 181, 71, 0) 70%);
+    animation: blobDriftC 11s ease-in-out infinite alternate;
+  }
+
+  :global(body.light-theme) .preview__blob--gold {
+    background: radial-gradient(circle, rgba(245, 215, 142, 0.95), rgba(245, 215, 142, 0) 70%);
+  }
+
+  :global(body.light-theme) .preview__blob--sky {
+    background: radial-gradient(circle, rgba(125, 211, 252, 0.6), rgba(125, 211, 252, 0) 70%);
+  }
+
+  .preview__grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 80%);
+  }
+
+  :global(body.light-theme) .preview__grid {
+    background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+  }
+
+  .preview__sparkle {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    background: var(--gold-100);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    filter: drop-shadow(0 0 6px rgba(232, 199, 122, 0.9));
+    opacity: 0;
+    animation: sparkleTwinkle 4.2s ease-in-out var(--delay) infinite;
+  }
+
+  :global(body.light-theme) .preview__sparkle {
+    background: #d97706;
+    filter: drop-shadow(0 0 4px rgba(217, 119, 6, 0.6));
+  }
+
+  .preview__device {
+    position: absolute;
+    z-index: 1;
+    width: 32%;
+    margin: 0;
+    transform: translate3d(calc(var(--mx) * var(--depth) * 1px), calc(var(--my) * var(--depth) * 1px), 0);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .preview__device img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    box-shadow:
+      0 30px 70px -20px rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(255, 255, 255, 0.06);
+    animation: deviceFloat 7s ease-in-out infinite;
+  }
+
+  :global(body.light-theme) .preview__device img {
+    box-shadow:
+      0 30px 70px -24px rgba(15, 23, 42, 0.35),
+      0 0 0 1px rgba(15, 23, 42, 0.06);
+  }
+
+  .preview__device--light {
+    --depth: 10;
+    --tilt: -4deg;
+    top: 9%;
+    left: 20%;
+  }
+
+  .preview__device--dark {
+    --depth: 18;
+    --tilt: 3deg;
+    top: 20%;
+    left: 46%;
+    z-index: 2;
+  }
+
+  .preview__device--dark::before {
+    content: '';
+    position: absolute;
+    inset: -12%;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232, 199, 122, 0.35), transparent 65%);
+    animation: glowPulse 5s ease-in-out infinite;
+  }
+
+  .preview__device--dark img {
+    animation-delay: -3.5s;
+  }
+
+  .preview__chip {
+    --depth: 26;
+    position: absolute;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1rem 0.5rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--text-primary);
+    background: rgba(30, 41, 57, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    translate: calc(var(--mx) * var(--depth) * 1px) calc(var(--my) * var(--depth) * 1px);
+    transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    animation:
+      chipIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) var(--in-delay) both,
+      chipFloat 6s ease-in-out calc(var(--in-delay) + 0.7s) infinite;
+  }
+
+  :global(body.light-theme) .preview__chip {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(15, 23, 42, 0.08);
+    box-shadow: 0 16px 36px -14px rgba(15, 23, 42, 0.25);
+  }
+
+  .preview__chip-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    color: var(--chip-color);
+    background: color-mix(in srgb, var(--chip-color) 18%, transparent);
+  }
+
+  .preview__chip-icon svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .preview__chip--watched {
+    --chip-color: #22c55e;
+    --in-delay: 0.3s;
+    top: 62%;
+    left: 7%;
+  }
+
+  .preview__chip--favorite {
+    --chip-color: #fbbf24;
+    --in-delay: 0.8s;
+    top: 14%;
+    right: 8%;
+  }
+
+  .preview__chip--sync {
+    --chip-color: #38bdf8;
+    --in-delay: 1.3s;
+    bottom: 10%;
+    right: 12%;
+  }
+
+  .preview__chip--sync .preview__chip-icon svg {
+    animation: chipSpin 3s linear infinite;
+  }
+
+  :global(body.light-theme) .preview__chip--watched {
+    --chip-color: #16a34a;
+  }
+
+  :global(body.light-theme) .preview__chip--favorite {
+    --chip-color: #d97706;
+  }
+
+  :global(body.light-theme) .preview__chip--sync {
+    --chip-color: #0284c7;
+  }
+
+  @keyframes deviceFloat {
+    0%,
+    100% {
+      transform: rotate(var(--tilt)) translateY(0);
+    }
+    50% {
+      transform: rotate(var(--tilt)) translateY(-14px);
+    }
+  }
+
+  @keyframes glowPulse {
+    0%,
+    100% {
+      opacity: 0.6;
+      transform: scale(0.95);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes chipIn {
+    from {
+      opacity: 0;
+      transform: scale(0.8) translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @keyframes chipFloat {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes chipSpin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes sparkleTwinkle {
+    0%,
+    100% {
+      opacity: 0;
+      transform: scale(0.4) rotate(0deg);
+    }
+    45% {
+      opacity: 1;
+      transform: scale(1) rotate(45deg);
+    }
+    70% {
+      opacity: 0.2;
+      transform: scale(0.6) rotate(70deg);
+    }
+  }
+
+  @keyframes blobDriftA {
+    to {
+      transform: translate(18%, 14%) scale(1.15);
+    }
+  }
+
+  @keyframes blobDriftB {
+    to {
+      transform: translate(-22%, -16%) scale(1.1);
+    }
+  }
+
+  @keyframes blobDriftC {
+    to {
+      transform: translate(-30%, 20%) scale(0.85);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .preview {
+      padding: 1rem 1rem 3rem;
+    }
+
+    .preview__stage {
+      aspect-ratio: 4 / 3.4;
+      border-radius: 20px;
+    }
+
+    .preview__device {
+      width: 44%;
+    }
+
+    .preview__device--light {
+      left: 6%;
+    }
+
+    .preview__device--dark {
+      left: 48%;
+    }
+
+    .preview__chip {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .preview__blob,
+    .preview__sparkle,
+    .preview__device img,
+    .preview__device--dark::before,
+    .preview__chip,
+    .preview__chip--sync .preview__chip-icon svg {
+      animation: none;
+    }
+
+    .preview__sparkle {
+      opacity: 0.6;
+    }
+
+    .preview__device img {
+      transform: rotate(var(--tilt));
+    }
+  }
+
   /* Parallax scene (hero only) */
   .hero {
     position: relative;
@@ -498,18 +997,27 @@ const parallaxItems = [
   .parallax__inner--green {
     color: #22c55e;
   }
-  .parallax__inner--blue {
-    color: var(--gradient-blue);
+  .parallax__inner--gold {
+    color: var(--gold-300);
   }
-  .parallax__inner--purple {
-    color: var(--gradient-purple);
+  .parallax__inner--amber {
+    color: var(--gold-500);
   }
-  .parallax__inner--pink {
-    color: var(--gradient-pink);
+  .parallax__inner--slate {
+    color: var(--text-secondary);
   }
 
   body.light-theme .parallax__inner {
     opacity: 0.5;
+  }
+  body.light-theme .parallax__inner--gold {
+    color: #d97706;
+  }
+  body.light-theme .parallax__inner--amber {
+    color: #b45309;
+  }
+  body.light-theme .parallax__inner--green {
+    color: #16a34a;
   }
 
   .parallax__item:nth-child(odd) .parallax__inner {
@@ -562,8 +1070,8 @@ const parallaxItems = [
     border: 1px solid transparent;
     background:
       linear-gradient(var(--bg-secondary), var(--bg-secondary)) padding-box,
-      linear-gradient(120deg, #34a853, var(--gradient-blue), var(--gradient-purple)) border-box;
-    box-shadow: 0 6px 20px rgba(52, 168, 83, 0.14);
+      linear-gradient(120deg, var(--gradient-start), var(--gradient-mid), var(--gradient-end)) border-box;
+    box-shadow: 0 6px 20px rgba(var(--accent-rgb), 0.14);
     transition:
       transform 0.2s ease,
       box-shadow 0.2s ease;
@@ -571,7 +1079,7 @@ const parallaxItems = [
 
   .hero__badge:hover {
     transform: translateY(-1px);
-    box-shadow: 0 10px 26px rgba(52, 168, 83, 0.22);
+    box-shadow: 0 10px 26px rgba(var(--accent-rgb), 0.22);
   }
 
   .hero__badge-medal {
@@ -583,9 +1091,9 @@ const parallaxItems = [
     width: 2.1rem;
     height: 2.1rem;
     border-radius: 50%;
-    color: #fff;
-    background: linear-gradient(135deg, #34a853, #1e8e3e);
-    box-shadow: 0 3px 10px rgba(52, 168, 83, 0.45);
+    color: var(--on-accent);
+    background: linear-gradient(135deg, var(--gold-100), var(--gold-300), var(--gold-500));
+    box-shadow: 0 3px 10px rgba(201, 150, 63, 0.45);
   }
 
   .hero__badge-medal::before {
@@ -593,19 +1101,19 @@ const parallaxItems = [
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    box-shadow: 0 0 0 0 rgba(52, 168, 83, 0.5);
+    box-shadow: 0 0 0 0 rgba(201, 150, 63, 0.5);
     animation: badgePulse 2.6s ease-out infinite;
   }
 
   @keyframes badgePulse {
     0% {
-      box-shadow: 0 0 0 0 rgba(52, 168, 83, 0.45);
+      box-shadow: 0 0 0 0 rgba(201, 150, 63, 0.45);
     }
     70% {
-      box-shadow: 0 0 0 9px rgba(52, 168, 83, 0);
+      box-shadow: 0 0 0 9px rgba(201, 150, 63, 0);
     }
     100% {
-      box-shadow: 0 0 0 0 rgba(52, 168, 83, 0);
+      box-shadow: 0 0 0 0 rgba(201, 150, 63, 0);
     }
   }
 
@@ -639,7 +1147,7 @@ const parallaxItems = [
   .button--secondary:hover {
     color: var(--text-primary);
     transform: translateY(-2px);
-    border-color: var(--accent-blue);
+    border-color: var(--accent);
   }
 
   .hero__note {
@@ -663,7 +1171,7 @@ const parallaxItems = [
     font-size: 2.5rem;
     text-align: center;
     margin-bottom: 3rem;
-    background: linear-gradient(90deg, var(--gradient-blue), var(--gradient-purple), var(--gradient-pink));
+    background: var(--gradient-text);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -693,9 +1201,9 @@ const parallaxItems = [
     font-family: 'Poppins', system-ui, sans-serif;
     font-size: 1.35rem;
     font-weight: 700;
-    color: white;
-    background: linear-gradient(135deg, var(--gradient-blue), var(--gradient-purple));
-    box-shadow: 0 6px 16px rgba(var(--accent-blue-rgb), 0.35);
+    color: var(--on-accent);
+    background: linear-gradient(135deg, var(--gold-100), var(--gold-300), var(--gold-500));
+    box-shadow: 0 6px 16px rgba(201, 150, 63, 0.4);
   }
 
   .step__title {
@@ -712,13 +1220,85 @@ const parallaxItems = [
     margin: 0 auto;
   }
 
-  .footer__links {
+  /* Footer */
+  .footer {
+    text-align: left;
+    padding: 0 2rem;
+    border-top: none;
+    font-size: 0.95rem;
+  }
+
+  .footer__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    border-top: 1px solid var(--border-color);
+  }
+
+  body.dark-theme .footer__inner {
+    border-top-color: rgba(255, 255, 255, 0.11);
+  }
+
+  .footer__top {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.5rem;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: 3.5rem 0 1.5rem;
+  }
+
+  .footer__logo {
+    display: inline-block;
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-decoration: none;
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .footer__tagline {
+    margin: 0.75rem 0 0;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .footer__brand {
+    flex-shrink: 0;
+  }
+
+  .footer__nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(140px, 200px));
+  }
+
+  @media (max-width: 900px) {
+    .footer__top {
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .footer__nav {
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 2rem 1rem;
+    }
+  }
+
+  .footer__col-title {
+    margin: 0.25rem 0 1rem;
+    font-family: 'Poppins', system-ui, sans-serif;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .footer__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
   }
 
   .footer__link {
@@ -728,11 +1308,46 @@ const parallaxItems = [
   }
 
   .footer__link:hover {
-    color: var(--accent-blue);
+    color: var(--accent);
   }
 
-  .footer__sep {
-    color: var(--text-tertiary);
+  .footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    padding: 1.25rem 0 1.5rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+
+  body.dark-theme .footer__bottom {
+    border-top-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .footer__copyright,
+  .footer__credit {
+    margin: 0;
+  }
+
+  .footer__copyright {
+    opacity: 1;
+  }
+
+  .footer__credit-link {
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .footer__credit-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
   }
 
   /* Google Drive Sync */
@@ -759,9 +1374,9 @@ const parallaxItems = [
     border-radius: 999px;
     font-size: 0.85rem;
     font-weight: 600;
-    color: var(--accent-blue);
-    background-color: rgba(var(--accent-blue-rgb), 0.12);
-    border: 1px solid rgba(var(--accent-blue-rgb), 0.25);
+    color: var(--accent);
+    background-color: rgba(var(--accent-rgb), 0.12);
+    border: 1px solid rgba(var(--accent-rgb), 0.25);
   }
 
   .sync__title {
@@ -769,7 +1384,7 @@ const parallaxItems = [
     font-size: 2.5rem;
     line-height: 1.2;
     margin-bottom: 1rem;
-    background: linear-gradient(90deg, var(--gradient-blue), var(--gradient-purple), var(--gradient-pink));
+    background: var(--gradient-text);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -807,9 +1422,9 @@ const parallaxItems = [
     height: 1.6rem;
     margin-top: 0.15rem;
     border-radius: 50%;
-    color: white;
-    background: linear-gradient(135deg, var(--gradient-blue), var(--gradient-purple));
-    box-shadow: 0 4px 10px rgba(var(--accent-blue-rgb), 0.3);
+    color: var(--on-accent);
+    background: linear-gradient(135deg, var(--gold-100), var(--gold-300), var(--gold-500));
+    box-shadow: 0 4px 10px rgba(201, 150, 63, 0.35);
   }
 
   .sync__item-text {
@@ -935,9 +1550,9 @@ const parallaxItems = [
     background: linear-gradient(
       to bottom,
       transparent 0%,
-      var(--gradient-blue) 35%,
-      #ffffff 50%,
-      var(--gradient-purple) 65%,
+      var(--gradient-mid) 35%,
+      var(--gold-100) 50%,
+      var(--gradient-end) 65%,
       transparent 100%
     );
     background-size: 100% 300%;
@@ -1022,7 +1637,7 @@ const parallaxItems = [
 
     .sync__drive::before,
     .sync__drive::after {
-      background: linear-gradient(var(--gradient-blue), var(--gradient-purple));
+      background: linear-gradient(var(--gradient-mid), var(--gradient-end));
       opacity: 0.5;
     }
   }
@@ -1040,43 +1655,66 @@ const parallaxItems = [
 
   /* FAQ */
   .faq {
-    padding: 4rem 2rem;
+    padding: 5rem 2rem 6rem;
     background-color: var(--bg-primary);
+  }
+
+  .faq__eyebrow {
+    margin: 0 0 0.85rem;
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
   }
 
   .faq__title {
     font-family: 'Poppins', system-ui, sans-serif;
-    font-size: 2.5rem;
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
     text-align: center;
-    margin-bottom: 3rem;
-    background: linear-gradient(90deg, var(--gradient-blue), var(--gradient-purple), var(--gradient-pink));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    margin: 0 0 4rem;
+    color: var(--text-primary);
   }
 
   .faq__grid {
-    max-width: 800px;
+    max-width: 840px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: 0.75rem;
   }
 
   .faq__item {
     background-color: var(--bg-secondary);
     border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 1.25rem 1.5rem;
+    border-radius: 16px;
+    padding: 1.5rem 1.75rem;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
   }
 
   body.dark-theme .faq__item {
+    background-color: rgba(30, 41, 57, 0.42);
     border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  .faq__item:hover,
+  .faq__item[open] {
+    border-color: rgba(var(--accent-rgb), 0.4);
+  }
+
+  body.dark-theme .faq__item[open] {
+    background-color: rgba(30, 41, 57, 0.7);
   }
 
   .faq__question {
     font-family: 'Poppins', system-ui, sans-serif;
-    font-size: 1.1rem;
+    font-size: 1.125rem;
     font-weight: 600;
     color: var(--text-primary);
     cursor: pointer;
@@ -1091,21 +1729,59 @@ const parallaxItems = [
     display: none;
   }
 
-  .faq__question::after {
-    content: '+';
-    font-size: 1.5rem;
-    color: var(--accent-blue);
-    transition: transform 0.2s ease;
+  .faq__toggle {
+    position: relative;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: rgba(15, 23, 42, 0.06);
+    transition: background-color 0.2s ease;
   }
 
-  .faq__item[open] .faq__question::after {
-    transform: rotate(45deg);
+  body.dark-theme .faq__toggle {
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+
+  .faq__toggle::before,
+  .faq__toggle::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 2px;
+    margin: -1px 0 0 -5px;
+    border-radius: 1px;
+    background-color: var(--text-secondary);
+    transition:
+      transform 0.25s ease,
+      background-color 0.2s ease;
+  }
+
+  .faq__toggle::after {
+    transform: rotate(90deg);
+  }
+
+  .faq__item[open] .faq__toggle,
+  body.dark-theme .faq__item[open] .faq__toggle {
+    background-color: rgba(var(--accent-rgb), 0.16);
+  }
+
+  .faq__item[open] .faq__toggle::before,
+  .faq__item[open] .faq__toggle::after {
+    background-color: var(--accent);
+  }
+
+  .faq__item[open] .faq__toggle::after {
+    transform: rotate(0deg);
   }
 
   .faq__answer {
-    margin-top: 0.85rem;
+    margin: 0.85rem 0 0;
+    max-width: 720px;
     color: var(--text-secondary);
-    line-height: 1.7;
+    line-height: 1.65;
   }
 
   @media (max-width: 768px) {
@@ -1118,7 +1794,27 @@ const parallaxItems = [
     }
 
     .faq {
-      padding: 3rem 1.5rem;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    .faq__title {
+      margin-bottom: 2.5rem;
+    }
+
+    .faq__item {
+      padding: 1.25rem;
+    }
+
+    .faq__question {
+      font-size: 1rem;
+    }
+
+    .footer {
+      padding: 0 1.5rem;
+    }
+
+    .footer__top {
+      padding-top: 2.5rem;
     }
 
     .steps {

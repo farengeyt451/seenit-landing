@@ -17,7 +17,6 @@ const LINKEDIN_URL = 'https://www.linkedin.com/in/alexander-kislov/';
   <div class="page">
     <header class="header">
       <a href="/" class="logo" aria-label="Seenit! home">
-        <img src="/icon-128.png" alt="Seenit! logo" class="logo__mark" width="32" height="32" />
         <span class="logo__text">Seenit!</span>
       </a>
       <div class="header__actions">
@@ -185,13 +184,6 @@ const LINKEDIN_URL = 'https://www.linkedin.com/in/alexander-kislov/';
     text-decoration: none;
   }
 
-  .logo__mark {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    display: block;
-  }
-
   .legal {
     max-width: 760px;
     margin: 0 auto;
@@ -202,7 +194,7 @@ const LINKEDIN_URL = 'https://www.linkedin.com/in/alexander-kislov/';
     font-family: 'Poppins', system-ui, sans-serif;
     font-size: 2.5rem;
     margin-bottom: 0.35rem;
-    background: linear-gradient(90deg, var(--gradient-blue), var(--gradient-purple), var(--gradient-pink));
+    background: var(--gradient-text);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -245,7 +237,7 @@ const LINKEDIN_URL = 'https://www.linkedin.com/in/alexander-kislov/';
   }
 
   .legal :global(a) {
-    color: var(--accent-blue);
+    color: var(--accent);
   }
 
   .legal :global(code) {
@@ -276,7 +268,7 @@ const LINKEDIN_URL = 'https://www.linkedin.com/in/alexander-kislov/';
   }
 
   .footer__link:hover {
-    color: var(--accent-blue);
+    color: var(--accent);
   }
 
   .footer__sep {

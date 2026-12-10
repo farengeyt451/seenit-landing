@@ -58,7 +58,7 @@ const fullImageURL = new URL(image, siteURL).href;
     <!-- Theme Color -->
     <meta
       name="theme-color"
-      content="#111827"
+      content="#101828"
     />
     <meta
       name="color-scheme"
@@ -245,29 +245,37 @@ const fullImageURL = new URL(image, siteURL).href;
 <style is:global>
   /* CSS Variables */
   :root {
+    /* Navy & Gold palette, shared with the extension */
+    --gold-100: #fff1c9;
+    --gold-200: #f5d78e;
+    --gold-300: #e8c77a;
+    --gold-500: #c9963f;
+    --navy-900: #101828;
+
     /* Dark Theme */
-    --dark-bg-primary: #111827;
-    --dark-bg-secondary: #1f2937;
-    --dark-bg-surface: #374151;
+    --dark-bg-primary: #101828;
+    --dark-bg-secondary: #1e2939;
+    --dark-bg-surface: #364153;
     --dark-text-primary: #e5e7eb;
-    --dark-text-secondary: #9ca3af;
-    --dark-text-tertiary: #6b7280;
-    --dark-accent-blue: #3b82f6;
-    --dark-accent-blue-hover: #2563eb;
-    --dark-gradient-blue: #2b7fff;
-    --dark-gradient-purple: #a78bfa;
-    --dark-gradient-pink: #f472b6;
+    --dark-text-secondary: #99a1af;
+    --dark-text-tertiary: #6a7282;
+    --dark-accent: #e8c77a;
+    --dark-accent-hover: #f5d78e;
+    --dark-gradient-start: #fff1c9;
+    --dark-gradient-mid: #e8c77a;
+    --dark-gradient-end: #c9963f;
 
     /* Light Theme */
     --light-bg-primary: #f1f5f9;
     --light-bg-secondary: #ffffff;
     --light-text-primary: #0f172a;
     --light-text-secondary: #475569;
-    --light-accent-blue: #2563eb;
+    --light-accent: #b45309;
+    --light-accent-hover: #92400e;
     --light-border: #e2e8f0;
-    --light-gradient-blue: #2b62ff;
-    --light-gradient-purple: #846ec6;
-    --light-gradient-pink: #c15a8f;
+    --light-gradient-start: #d97706;
+    --light-gradient-mid: #b45309;
+    --light-gradient-end: #92400e;
 
     /* Default to Dark Theme */
     --bg-primary: var(--dark-bg-primary);
@@ -276,13 +284,16 @@ const fullImageURL = new URL(image, siteURL).href;
     --text-primary: var(--dark-text-primary);
     --text-secondary: var(--dark-text-secondary);
     --text-tertiary: var(--dark-text-tertiary);
-    --accent-blue: var(--dark-accent-blue);
-    --accent-blue-hover: var(--dark-accent-blue-hover);
-    --gradient-blue: var(--dark-gradient-blue);
-    --gradient-purple: var(--dark-gradient-purple);
-    --gradient-pink: var(--dark-gradient-pink);
+    --accent: var(--dark-accent);
+    --accent-hover: var(--dark-accent-hover);
+    --accent-rgb: 232, 199, 122;
+    --on-accent: var(--navy-900);
+    --gradient-start: var(--dark-gradient-start);
+    --gradient-mid: var(--dark-gradient-mid);
+    --gradient-end: var(--dark-gradient-end);
+    --gradient-text: linear-gradient(90deg, var(--gradient-start), var(--gradient-mid), var(--gradient-end));
+    --gradient-button: linear-gradient(90deg, var(--gold-100), var(--gold-300), var(--gold-500));
     --border-color: transparent;
-    --accent-blue-rgb: 59, 130, 246;
   }
 
   /* Light Theme Variables */
@@ -291,14 +302,16 @@ const fullImageURL = new URL(image, siteURL).href;
     --bg-secondary: var(--light-bg-secondary);
     --text-primary: var(--light-text-primary);
     --text-secondary: var(--light-text-secondary);
-    --accent-blue: var(--light-accent-blue);
-    --accent-blue-hover: var(--light-accent-blue);
-    --gradient-blue: var(--light-gradient-blue);
-    --gradient-purple: var(--light-gradient-purple);
-    --gradient-pink: var(--light-gradient-pink);
+    --accent: var(--light-accent);
+    --accent-hover: var(--light-accent-hover);
+    --accent-rgb: 180, 83, 9;
+    --gradient-start: var(--light-gradient-start);
+    --gradient-mid: var(--light-gradient-mid);
+    --gradient-end: var(--light-gradient-end);
+    --gradient-text: linear-gradient(90deg, var(--gradient-start), var(--gradient-mid), var(--gradient-end));
+    --gradient-button: linear-gradient(90deg, var(--gold-200), var(--gold-300), var(--gold-500));
     --border-color: var(--light-border);
     --bg-surface: var(--light-bg-primary);
-    --accent-blue-rgb: 37, 99, 235;
   }
 
   /* Base Styles */
@@ -394,20 +407,11 @@ const fullImageURL = new URL(image, siteURL).href;
     opacity: 0.85;
   }
 
-  .logo__mark {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    display: block;
-    transition: transform 0.2s ease;
-  }
-
-  .logo:hover .logo__mark {
-    transform: scale(1.06) rotate(-3deg);
-  }
-
   .logo__text {
-    color: var(--accent-blue);
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   /* Theme Toggle Block */
@@ -453,7 +457,7 @@ const fullImageURL = new URL(image, siteURL).href;
     font-size: 3.5rem;
     margin-bottom: 1rem;
     line-height: 1.2;
-    background: linear-gradient(90deg, var(--gradient-blue), var(--gradient-purple), var(--gradient-pink));
+    background: var(--gradient-text);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -488,68 +492,16 @@ const fullImageURL = new URL(image, siteURL).href;
   }
 
   .button--primary {
-    background-color: var(--accent-blue);
-    color: white;
-    box-shadow: 0 4px 10px rgba(var(--accent-blue-rgb), 0.3);
+    background: var(--gradient-button);
+    color: var(--on-accent);
+    box-shadow: 0 8px 24px -6px rgba(201, 150, 63, 0.45);
   }
 
   .button--primary:hover {
-    color: white;
-    background-color: var(--accent-blue-hover);
+    color: var(--on-accent);
+    filter: brightness(1.06);
+    box-shadow: 0 12px 28px -6px rgba(201, 150, 63, 0.55);
     transform: translateY(-2px);
-  }
-
-  /* Preview Block */
-  .preview {
-    padding: 4rem 2rem;
-  }
-
-  .preview__container {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .preview__stage {
-    position: relative;
-    width: 100%;
-    max-width: 1200px;
-    aspect-ratio: 1024 / 500;
-    border-radius: 16px;
-    background: radial-gradient(circle at 25% 40%, #7c3aed 0%, #4c2c9e 35%, #1e1b4b 70%, #0b1020 100%);
-    overflow: hidden;
-  }
-
-  .preview__popup {
-    position: absolute;
-    height: auto;
-    border-radius: 12px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    transition: transform 0.3s ease;
-  }
-
-  .preview__popup--light {
-    width: 34%;
-    top: 12%;
-    left: 20%;
-    z-index: 1;
-  }
-
-  .preview__popup--dark {
-    width: 34%;
-    top: 26%;
-    left: 42%;
-    z-index: 2;
-  }
-
-  .preview__stage:hover .preview__popup--dark {
-    transform: translateY(-6px);
-  }
-
-  .preview__stage:hover .preview__popup--light {
-    transform: translateY(-3px);
   }
 
   /* Footer Block */
@@ -598,14 +550,6 @@ const fullImageURL = new URL(image, siteURL).href;
     .hero__title {
       font-size: 2rem;
     }
-
-    .preview {
-      padding: 2rem 1rem;
-    }
-
-    .preview__stage {
-      border-radius: 12px;
-    }
   }
 
   /* Features Block */
@@ -619,7 +563,7 @@ const fullImageURL = new URL(image, siteURL).href;
     font-size: 2.5rem;
     text-align: center;
     margin-bottom: 3rem;
-    background: linear-gradient(90deg, var(--gradient-blue), var(--gradient-purple), var(--gradient-pink));
+    background: var(--gradient-text);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -671,7 +615,7 @@ const fullImageURL = new URL(image, siteURL).href;
     font-family: 'Poppins', system-ui, sans-serif;
     font-size: 2.5rem;
     margin-bottom: 1.5rem;
-    background: linear-gradient(90deg, var(--gradient-blue), var(--gradient-purple), var(--gradient-pink));
+    background: var(--gradient-text);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;

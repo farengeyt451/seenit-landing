@@ -4,7 +4,7 @@ Never lose your place in a TV series again. Seenit! is a free browser extension 
 
 [Install Seenit! for the Chrome](https://chromewebstore.google.com/detail/seenit-episode-tracker/amopmnmnaimidbcfnjbnlfagmlmdhlch)
 
-[Install Seenit! for the Firefox](https://addons.mozilla.org/ru/firefox/addon/seenit-episode-tracker/)
+[Install Seenit! for the Firefox](https://addons.mozilla.org/firefox/addon/seenit-episode-tracker/)
 
 ### Why Seenit!?
 

@@ -4,8 +4,8 @@
   "description": "Free, private episode tracker and TV series companion for Chrome and Firefox.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#111827",
-  "theme_color": "#111827",
+  "background_color": "#101828",
+  "theme_color": "#101828",
   "icons": [
     {
       "src": "/icon.png",
